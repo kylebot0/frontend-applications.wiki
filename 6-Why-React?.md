@@ -1,8 +1,8 @@
 # Why should you use React 
-In this page i'm going to describe my experience with React with you, the benefits and the cons of using it.
+In this page i'm going to describe my experience with React with you, the benefits and the cons of using it. Also why you should use a framework and the history of React.
 
 ## What is React
-Stated by a [this site](https://www.education-ecosystem.com/guides/programming/react-js/history)
+Stated by [this site](https://www.education-ecosystem.com/guides/programming/react-js/history)
 
 > React is a popular open-source JavaScript library that performs data viewing with the help of HTML. It is also known as ReactJS and React.js, so don’t get confused if you read different notation in different places. As it is developed by in Facebook, it is also popularly known as “Facebook React.js.” Currently, it is maintained by the likes of Instagram, Facebook and community developers that are interested in the library.
 
@@ -22,3 +22,46 @@ ReactJS works as views using a component based system. The components are specif
 
 ## History of React
 React was first developed in 2011, when Jordan Walke, a software engineer at Facebook created the library. React is influenced by the likes of XHP which is a simple HTML component framework for PHP. The first use case of React was in Facebook’s newsfeed in 2011. Later on, it is picked up by Instagram to use it in their system. With time, React grew, and Facebook decided to make it open source in May 2013 at JSConf US. The community loved the framework so much that they also wanted a mobile version of it. Then in 2015 JSConf, React Native was announced which enabled easy development with Android and iOS deveopment. In the same year, React Native was open-sourced to help it grow. Today it's the most loved framework according to StackOverflow, it has the most stars on it's github page. 
+
+## So what companies use React?
+According to Google.com 7821 companies use React in their tech stack. including some of the largest companies on this world.
+- Airbnb.
+- Uber.
+- Facebook.
+- Netflix.
+- Instagram.
+- Pinterest.
+- Twitter.
+- reddit.
+
+## Reacts templating engine JSX
+React uses JSX as it's syntax, and it is a syntax extension to javascript. They recommend using it with React to describe what the UI should look like. JSX may remind you of a template language, but it comes with the full power of JavaScript. JSX is not a string or HTML, it's just the extension for javascript
+
+### How to use it
+To use JSX, you should install React to experience the full experience. But JSX is basically just javascript. That's why you can make a string and save it in a variable and make an element and do the same.
+
+```javascript
+const name = 'Kyle Bot';
+const element = <h1>Hello, {name}</h1>;
+```
+
+To write props and such in a HTML syntax you can do it with the curly braces
+```javascript
+const element = <h1>Hello, {name}</h1>;
+```
+
+Because it's javascript you can't just give you HTML element a class you must give it a className, because class is already a javascript keyword.
+```javascript
+const element = <h1 className="title">Hello, {name}</h1>;
+```
+
+But JSX can also contain expressions
+```javascript
+function getGreeting(user) {
+  if (user) {
+    return <h1>Hello, {user}!</h1>;
+  }
+  return <h1>Hello, Stranger.</h1>;
+}
+```
+
