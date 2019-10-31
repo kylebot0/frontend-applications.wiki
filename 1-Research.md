@@ -1,4 +1,6 @@
 # Research
+First when we started the course, we had to pick a framework. My framework of choice was React. My React team and i decided that before we would start learning React, that it would be wise to get some knowledge about it first. 
+**_This is not only my research but also from my team_**
 
 ## JSX (Javascript xml)
 JSX is zowel geen String als HTML. 
