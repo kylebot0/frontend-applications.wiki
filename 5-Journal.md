@@ -202,7 +202,10 @@ static getDerivedStateFromProps(props, state) {}
 This tells the app to fire this function if a certain state changes, you use this most of the time when you want your child component to pass props to your parent component. When it changes it triggers a re-render with the updated state. It's important to know that it doesn't refresh the page, but instead refreshes the component.
 
 A big mistake was not knowing what a static does in javascript. It's basically a private function / class that really doesn't like to share information....
+
 ### Thursday
+This day mostly contained a lot of documentation, i though most of my app was finished. I tried to add some more items but they prove to be quite difficult. Next to that i wrote a new chapter in this wiki called [why to use react?](https://github.com/kylebot0/frontend-applications/wiki/6-Why-React%3F).
+I also edited the readme to be more precise on what my application can do.
 
 ### Friday
-
+Yeah i just hope i get a good grade :)
