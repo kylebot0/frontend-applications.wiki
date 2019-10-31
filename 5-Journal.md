@@ -155,7 +155,53 @@ this.setState({
           });
 ```
 ### Wednesday
+Next i started working on actually skipping through the array of items and rendering that data. I also got a timeline working that offsets the original date and creates a ton of other dates within a 50 integer range. It's basically a date parser. There are still some bugs with it but it works, for now.
+```javascript
+offsetDate(date) {
+             let dateArray = [];
+              for (let i = 0; i < 9; i++) {
+                //Offset van -50 tot max 50
+                let min = Math.ceil(-50);
+                let max = Math.floor(50);
+                let offset = Math.floor(Math.random() * (max - min + 1)) + min;
+                if (date > 1963) {
+                  offset = Math.floor(offset / 2);
+                  let dateMax = date + offset;
+                  console.log(dateMax);
+                  if (dateMax > 2019) {
+                    date = 2019;
+                    dateArray.push(date - Math.floor(Math.random() * 50 + 1));
+                  } else {
+                    dateArray.push(date + offset);
+                  }
+                } else {
+                  dateArray.push(date + offset);
+                }
+              }
+              dateArray.push(date);
+              dateArray.sort(function(a, b) {
+                return a - b;
+              });
+              return dateArray;
+         }
+```
 
+I'm not gonna go in too much detail here, but it basically gets date and creates 9 other dates around it and stores it in an array, along with the actual date. Then it sorts it from low to high and stores it back in the array.
+
+Then i had a couple of difficult choices:
+1. I could go ahead and map the array in the timeline, but i wasn't able to click on it.
+2. A second option would be to pass this function to every date in the item array when you are on the home page.
+3. A third could be to just plainly write it out.
+
+Eventually i chose the third option, this is because i want to be in full control of what happens because all of this is kinda new to me. And i want to be able to just pass value in them and be able to execute a function when clicked.
+
+Lastly i learned the React lifecycle, and what certain functions in React are able to do and where to place them. I recommend learning this after you can get data rendered because it's quite complex. First i make in every component an empty state, including the app.js timeline.js and item.js. I do all of that in the constructor class in the component, this will be executed first before every other function. Then i run a componentDidMount() this tells React to fire this if the component has mounted in the DOM. Most of the time you set a certain state in this. Then you have a 
+```javascript
+static getDerivedStateFromProps(props, state) {}
+```
+This tells the app to fire this function if a certain state changes, you use this most of the time when you want your child component to pass props to your parent component. When it changes it triggers a re-render with the updated state. It's important to know that it doesn't refresh the page, but instead refreshes the component.
+
+A big mistake was not knowing what a static does in javascript. It's basically a private function / class that really doesn't like to share information....
 ### Thursday
 
 ### Friday
