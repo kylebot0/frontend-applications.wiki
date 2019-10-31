@@ -80,25 +80,83 @@ This fetches the same data i already had on Thursday, but with some tweaks. Inst
 # Week 2
 
 ### Monday
+Monday i started with a fresh mindset and decided to get a lot of work done. Which i did. First of i started to get the data from the SparQL query in my application. Thanks to Laurens that was pretty easily done. It fetches from the endpoint we got and runs the query on it.
+```javascript
+fetch(url + "?query=" + encodeURIComponent(query) + "&format=json")
+        .then(res => res.json())
+        .then(json => {
+```
+
+I got the data rendered in the application aswell, using the states. First i get the data from the query then i do a
+```javascript
+this.setState({
+      render: {
+            title: results.title.value,
+            imgUrl: results.imgUrl.value
+              }
+          });
+```
+This tells the application to save it in a state, i decided i had to save it in my main App.js. Since it probably would come in handy as a global variable. Then i told a child component name Item.js to render te data in using 
+```
+<h1 render={this.props.render.title}
+```
+Which worked!!! I finally got the data rendered in my application. The only problem i noticed was that sometimes an item would get a copyrighted image, which isn't handy because you can't tell what the item is.
+
+I then also started working on a timeline using plain html and css. Instead of the original timeline that's shown in concept on my wiki, i decided to make dots. This is due to the time i had, and it would take a lot longer to make something similar in concept.
 
 ### Tuesday
+Tuesday i started to make real progress. The last day i got the rendering of an item to work. But instead i wanted to ofcourse render in multiple items. I got routing to work and instead of showing the item directly i wanted to make it so you first get on a home page and then see an item. Besides that i also wanted to make the page quick and responsive. So an important choice i made is running the query when on the homepage and then starting the game. This saved a lot of time rendering the page. Next to that i wanted the copyright pictures gone and found out that each of those pictures contained the same link to the image. I figured i could probably do this in SparQL, but learning more SparQL could take a lot of time and i didn't want to gamble that. SO instead i decided to stick with JavaScript. This is the script i came up with
+```javascript
+fetch(url + "?query=" + encodeURIComponent(query) + "&format=json")
+        .then(res => res.json())
+        .then(json => {
+          const copyrightUrl =
+            "http://collectie.wereldculturen.nl/cc/imageproxy.ashx?server=localhost&port=17581&filename=images/CopyRightImage.jpg";
+          let results = json.results.bindings;
+          let itemArray = [];
+          for (let i = 0; i < results.length; i++) {
+            results[i].date.value = parseInt(results[i].date.value);
+            if (results[i].imgUrl.value == copyrightUrl) {
+              delete results[i];
+            }
+          }
 
+          for (let i = 0; i < 10; i++) {
+            var item = results[Math.floor(Math.random() * results.length)];
+            itemArray.push(item);
+          }
+          this.setState({
+            itemArray: itemArray.filter(Boolean)
+          });
+```
+It might take a minute to see how all of this works, but i'm going to make it simple and divide it in steps.
+
+1. First i make sure to make an itemArray to store all of the items in and loop over all of the items. The loop gives me 10 items and parses the date to an actual integer and date. Then i compare the items in the array to the copyrighted URL, if they match then i should delete the entry in the array.
+```javascript
+let itemArray = [];
+          for (let i = 0; i < results.length; i++) {
+            results[i].date.value = parseInt(results[i].date.value);
+            if (results[i].imgUrl.value == copyrightUrl) {
+              delete results[i];
+            }
+          }
+```
+2. The next part is to make sure the item enters the array.
+```javascript
+for (let i = 0; i < 10; i++) {
+            var item = results[Math.floor(Math.random() * results.length)];
+            itemArray.push(item);
+          }
+```
+3. At last i can set it in a state, but because i delete an entry if it contains the copyrighted image, it leaves a blank spot of undefined. I have to filter those results out, i do that with the built in filter() option.
+```javascript
+this.setState({
+            itemArray: itemArray.filter(Boolean)
+          });
+```
 ### Wednesday
 
 ### Thursday
 
 ### Friday
 
----
-
-# Week 3
-
-### Monday
-
-### Tuesday
-
-### Wednesday
-
-### Thursday
-
-### Friday
