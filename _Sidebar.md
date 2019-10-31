@@ -8,3 +8,4 @@
 ## Proces
 
 - [5 Journal](https://github.com/kylebot0/frontend-applications/wiki/5-Journal)
+- [6 Why React?](https://github.com/kylebot0/frontend-applications/wiki/6-Why-React%3F)
