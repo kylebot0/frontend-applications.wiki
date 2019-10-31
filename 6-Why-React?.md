@@ -3,11 +3,11 @@ In this page i'm going to describe my experience with React with you, the benefi
 
 ## What is React
 Stated by a [this site](https://www.education-ecosystem.com/guides/programming/react-js/history)
-```
+> 
 React is a popular open-source JavaScript library that performs data viewing with the help of HTML. It is also known as ReactJS and React.js, so don’t get confused if you read different notation in different places. As it is developed by in Facebook, it is also popularly known as “Facebook React.js.” Currently, it is maintained by the likes of Instagram, Facebook and community developers that are interested in the library.
 
 So, how does it work? ReactJS works as views using a component based system. The components are specified as custom HTML tags, providing easy usability. React is very useful when it comes to protecting internal components or data flows. The subcomponents cannot be directly affected with external queries, making a good choice for front-end views development. It is also very efficient in updating the HTML document with new data, making it a perfect choice for data-driven web application such as Facebook or Instagram. The library also ensures that a clean separation is made between the different components, ensuring easy maintenance and upgradation in future.
-```
+>
 Couldn't explain it better, it's an open source framework built by Facebook. It is supposed to be blazing fast in dynamically rendering web pages. 
 
 ## Why use a framework?
