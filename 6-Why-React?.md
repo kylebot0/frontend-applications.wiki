@@ -1,4 +1,4 @@
-# Why should you use React 
+# Why should you use React and what is it?
 In this page i'm going to describe my experience with React with you, the benefits and the cons of using it. Also why you should use a framework and the history of React.
 
 ## What is React
@@ -65,3 +65,23 @@ function getGreeting(user) {
 }
 ```
 
+## Pros and cons React
+
+### Pros
+- Reusable components
+- States
+- Virtual DOM
+- Great performance
+- Great community
+- Easy to understand and supporting documentation
+- JavaScript library
+
+### Cons
+- Steep learning curve
+- Development of React itself is fast, functions will become deprecated
+- JSX can be tricky for new people
+
+## My experience with React
+My experience with React can be described as a complicated. Even though i know how React works with it's components and states, it can still be quite tricky to work with. For example passing props from a child state to a parent state is just plain stupid. It's way to overcomplicated to begin with for a new developer. First you need to have a function tied to your parent render, then you need to write a handleClick function on your child you need your props to be able to passed in your child, then back to your parent, you can kinda see where i'm going with this... But some things can also be quite handy, for example the re-use for the components. Every time you need to render in a component you can just make a component with some HTML syntax in it. 
+
+The only downside i would say that it has quite a learning curve, even if you have a pretty well developed understanding of normal javascript. Luckily the community helped me a lot and there was always an answer to a question i typed in google. With that i find it overall a pretty exciting and refreshing framework to work with. 
